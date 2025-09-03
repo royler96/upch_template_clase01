@@ -1,0 +1,92 @@
+{
+  "version": "2.0",
+  "routeKey": "$default",
+  "rawPath": "/path/to/resource",
+  "rawQueryString": "parameter1=value1&parameter1=value2&parameter2=value",
+  "cookies": [ "cookie1", "cookie2" ],
+  "headers": {
+    "Header1": "value1",
+    "Header2": "value2"
+  },
+  "queryStringParameters": {
+    "cod_proceso": "",
+    "num_pagina": "1",
+    "cant_pagina": "10"
+  },
+  "requestContext": {
+      "Authorizer": {
+            "claims": {
+                "sub": "884384a4-2581-4244-ad0f-fea98ce1af35",
+                "horarioasign-escritura": "horarioasign-escritura",
+                "iss": "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_2jdSYfUIz",
+                "horario-escritura": "horario-escritura",
+                "planilla-escritura": "planilla-escritura",
+                "planmasivconcpago-lectura": "planmasivconcpago-lectura",
+                "horarioasign-lectura": "horarioasign-lectura",
+                "auth_time": "1673391029",
+                "planconcpago-lectura": "planconcpago-lectura",
+                "exp": "Wed Jan 11 01:50:25 UTC 2023",
+                "planilla-lectura": "planilla-lectura",
+                "horario-lectura": "horario-lectura",
+                "horariomant-lectura": "horariomant-lectura",
+                "horariomasmarcaman-escritura": "horariomasmarcaman-escritura",
+                "mantproyinvest-escritura": "horariomasmarcaman-escritura",
+                "iat": "Tue Jan 10 22:50:29 UTC 2023",
+                "planmasivconcpago-escritura": "planmasivconcpago-escritura",               
+                "jti": "ee2edcbc-f46a-4ded-8f29-161df1b48114",
+                "email": "percy.libjar@gmail.com",
+                "email_verified": "true",
+                "cod_rol": "superadmin",
+                "planconcpago-escritura": "planconcpago-escritura",
+                "horariomasmarcaman-lectura": "horariomasmarcaman-lectura",
+                "mantproyinvest-lectura": "horariomasmarcaman-lectura",
+                "cognito:username": "76072985",
+                "planprocglobal-lectura": "planprocglobal-lectura",
+                "userName": "76072985",
+                "planprocglobal-escritura": "planprocglobal-escritura",
+                "horariomant-escritura": "horariomant-escritura",
+                "origin_jti": "40dce8f4-4889-40f5-bd3c-c7c0a7dfaed2",
+                "aud": "2hkmt95u6i54bl3edcs407efjr",
+                "event_id": "a7ab5d88-8c6f-4e30-8ca4-ceed1c8e37ca",
+                "token_use": "id"
+            }
+        },
+    "accountId": "123456789012",
+    "apiId": "api-id",
+    "authentication": {
+      "clientCert": {
+        "clientCertPem": "CERT_CONTENT",
+        "subjectDN": "www.example.com",
+        "issuerDN": "Example issuer",
+        "serialNumber": "a1:a1:a1:a1:a1:a1:a1:a1:a1:a1:a1:a1:a1:a1:a1:a1",
+        "validity": {
+          "notBefore": "May 28 12:30:02 2019 GMT",
+          "notAfter": "Aug  5 09:36:04 2021 GMT"
+        }
+      }
+    },
+   
+    "domainName": "id.execute-api.us-east-1.amazonaws.com",
+    "domainPrefix": "domain-id",
+    "http": {
+      "method": "POST",
+      "path": "/path/to/resource",
+      "protocol": "HTTP/1.1",
+      "sourceIp": "IP",
+      "userAgent": "agent"
+    },
+    "requestId": "request-id",
+    "routeId": "route-id",
+    "routeKey": "$default-route",
+    "stage": "$default-stage",
+    "time": "12/Mar/2020:19:03:58 +0000",
+    "timeEpoch": 1583348638390
+  },
+  "body": "Hello from Lambda",
+  "pathParameters": { "parameter1": "value1" },
+  "isBase64Encoded": false,
+  "stageVariables": {
+    "stageVariable1": "value1",
+    "stageVariable2": "value2"
+  }
+}

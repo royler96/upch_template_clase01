@@ -1,0 +1,117 @@
+service: api-0002-api-template-ecosis # NOTE: API TEMPLATE ECOSISTEMA
+
+provider:
+  name: aws
+  runtime: dotnet6
+  stage: dev
+  region: us-east-1   
+  tags:
+    Env: "${self:provider.stage}"
+    Proyecto: "PortalNotas"
+  environment:    
+    CORS_ROUTES: "*"
+    SECRET_NAME_BD_SQLSERVER: "academico/bd/portalnotas/sqlserver/${self:provider.stage}"
+    SECRET_NAME_BD_SQLSERVER_REGION: "us-east-1"   
+    SECRET_NAME_BD_POSTGRESQL: "academico/bd/portalnotas/postgresql/${self:provider.stage}"
+    SECRET_NAME_BD_POSTGRESQL_REGION: "us-east-1"   
+    SECRET_NAME_BD_ORACLE: "academico/bd/portalnotas/oracle/${self:provider.stage}"
+    SECRET_NAME_BD_ORACLE_REGION: "us-east-1"      
+  iam:
+    role:
+      statements:        
+        - Effect: Allow
+          Action:
+            - secretsmanager:*          
+          Resource:
+            - "arn:aws:secretsmanager:us-east-1:742103371716:secret:academico/bd/portalnotas/sqlserver/${self:provider.stage}-*"         
+            - "arn:aws:secretsmanager:us-east-1:742103371716:secret:academico/bd/portalnotas/postgresql/${self:provider.stage}-*"         
+            - "arn:aws:secretsmanager:us-east-1:742103371716:secret:academico/bd/portalnotas/oracle/${self:provider.stage}-*"         
+        - Effect: "Allow"
+          Action: 
+            - ec2:DescribeNetworkInterfaces
+            - ec2:CreateNetworkInterface
+            - ec2:DeleteNetworkInterface
+            - ec2:DescribeInstances
+            - ec2:AttachNetworkInterface
+          Resource: "*" 
+
+  endpointType: REGIONAL
+  deploymentBucket:
+    name: "api-0002-sm-bo-pn-${self:provider.stage}"
+    serverSideEncryption: AES256
+
+
+package:
+  individually: true
+
+functions:
+  listadoTramites:
+    handler: AwsDotnetCsharp::AwsDotnetCsharp.Handler::ListadoTramites
+    package:
+      artifact: bin/release/net6.0/template.zip
+    timeout: 25 
+    vpc:
+      securityGroupIds:
+        - sg-02bf03f7694cb6fb6              
+      subnetIds:
+        - subnet-2293b664   
+    events:
+      - http:
+          path: tramites
+          method: get
+          cors: true 
+          authorizer:
+            name: authorizerPortalNotas
+            arn: 'arn:aws:lambda:us-east-1:742103371716:function:upch-0002-api-auth-ecosis-${self:provider.stage}-validTokenPortalNotas'
+
+  listadoPersonas:
+    handler: AwsDotnetCsharp::AwsDotnetCsharp.Handler::ListadoPersonas
+    package:
+      artifact: bin/release/net6.0/template.zip
+    timeout: 25 
+    vpc:
+      securityGroupIds:
+        - sg-02bf03f7694cb6fb6              
+      subnetIds:
+        - subnet-2293b664   
+    events:
+      - http:
+          path: personas
+          method: get
+          cors: true 
+          authorizer:
+            name: authorizerPortalNotas
+            arn: 'arn:aws:lambda:us-east-1:742103371716:function:upch-0002-api-auth-ecosis-${self:provider.stage}-validTokenPortalNotas'
+
+  listadoUnidades:
+    handler: AwsDotnetCsharp::AwsDotnetCsharp.Handler::ListadoUnidades
+    package:
+      artifact: bin/release/net6.0/template.zip
+    timeout: 25 
+    vpc:
+      securityGroupIds:
+        - sg-02bf03f7694cb6fb6              
+      subnetIds:
+        - subnet-2293b664   
+    events:
+      - http:
+          path: unidades
+          method: get
+          cors: true 
+          authorizer:
+            name: authorizerPortalNotas
+            arn: 'arn:aws:lambda:us-east-1:742103371716:function:upch-0002-api-auth-ecosis-${self:provider.stage}-validTokenPortalNotas'
+resources:
+  Resources:       
+    GatewayResponseDefault4XX:
+      Type: 'AWS::ApiGateway::GatewayResponse'
+      Properties:
+        ResponseParameters:
+          gatewayresponse.header.Access-Control-Allow-Origin: "'*'"
+          gatewayresponse.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token'"
+          gatewayresponse.header.Access-Control-Allow-Methods: "'GET,OPTIONS'"
+        ResponseType: DEFAULT_4XX
+        RestApiId:
+          Ref: 'ApiGatewayRestApi'
+
+
